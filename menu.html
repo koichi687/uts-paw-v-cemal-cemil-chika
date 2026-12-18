@@ -110,7 +110,49 @@
             </p>
           </div>
 
-          <div class="row g-4">
+          <!-- Kolom Pencarian Menu (DOM Filter) -->
+          <div class="row justify-content-center mb-4">
+            <div class="col-md-8 col-lg-6">
+              <label for="cari-menu" class="visually-hidden">
+                Cari nama, kategori, atau deskripsi menu
+              </label>
+              <div class="d-flex gap-2">
+                <input
+                  type="search"
+                  id="cari-menu"
+                  class="form-control chika-input"
+                  placeholder="Cari menu (contoh: cireng, donat, pedas, ayam)..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="reset-cari-menu"
+                  class="btn-chika-outline d-none"
+                  aria-label="Hapus pencarian menu"
+                >
+                  Reset
+                </button>
+              </div>
+              <p
+                id="status-pencarian"
+                class="small chika-muted text-center mt-2 mb-0"
+                aria-live="polite"
+              >
+                Menampilkan semua 15 menu.
+              </p>
+            </div>
+          </div>
+
+          <div id="pesan-kosong" class="text-center py-4 d-none">
+            <p class="chika-muted mb-2">
+              Menu dengan kata kunci "<strong id="kata-kunci-kosong"></strong>" tidak ditemukan.
+            </p>
+            <button type="button" id="tombol-tampilkan-semua" class="btn-chika-primary">
+              Tampilkan Semua Menu
+            </button>
+          </div>
+
+          <div id="daftar-menu" class="row g-4">
             <!-- 1. Siomay Ayam Kukus -->
             <div class="col-md-6 col-lg-4">
               <article class="menu-card">
@@ -1028,5 +1070,7 @@
 
     <!-- Bootstrap 5.3 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- script dom seearching -->
+     <script src="js/menu.js"></script>
   </body>
 </html>

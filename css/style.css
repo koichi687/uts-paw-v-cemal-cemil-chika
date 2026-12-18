@@ -845,6 +845,30 @@ header {
     }
 }
 
+/* === SPOTLIGHT FOCUS & BLUR (ABOUT.HTML) === */
+.spotlight-section {
+    transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+.spotlight-section.is-spotlight-blur {
+    filter: blur(4px);
+    opacity: 0.45;
+}
+
+.spotlight-section.is-spotlight-active {
+    filter: blur(0);
+    opacity: 1;
+}
+
+/* Perbaikan kontras teks di kotak CTA mode gelap */
+.cta-box .text-white {
+    color: #FFFDF9 !important;
+}
+
+.cta-box .text-white-50 {
+    color: #D6CBC4 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms;
