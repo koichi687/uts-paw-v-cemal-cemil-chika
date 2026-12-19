@@ -44,7 +44,7 @@
         <div class="container">
             <section class="mb-4" aria-labelledby="judul-pesan">
                 <span class="chika-badge mb-2">Pre-Order &amp; Katering</span>
-                <h1 class="hero-title">Pesan Camilan &amp; <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
+                <h1 class="hero-title">Pesan Camilan di <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
                 <p class="chika-muted mb-0">
                     Isi formulir di bawah ini untuk memesan jajanan harian, stok frozen food, maupun paket acara.
                 </p>
@@ -56,14 +56,15 @@
                         <span class="chika-card-tag">Made by Order</span>
                         <h2 id="judul-form-order" class="h4 mb-4">Formulir Pemesanan</h2>
 
-                        <form action="terima-kasih.html" method="get">
-                            <div class="mb-3">
+                        <form id="formPesan" action="terima-kasih.html" method="get" novalidate></form>
+                        <div class="mb-3">
                                 <label for="namaPemesan" class="form-label fw-semibold">Nama Lengkap *</label>
                                 <input type="text" class="form-control chika-input" id="namaPemesan" name="nama"
                                     autocomplete="name" minlength="3" aria-describedby="bantuanNama"
                                     placeholder="Contoh: Rina Sari" required>
                                 <div id="bantuanNama" class="form-text chika-muted">Minimal 3 karakter sesuai nama
                                     penerima.</div>
+                                <small id="errNama" class="text-danger d-block mt-1"></small>
                             </div>
 
                             <div class="row g-3 mb-3">
@@ -72,16 +73,16 @@
                                     <input type="tel" class="form-control chika-input" id="noWa" name="whatsapp"
                                         autocomplete="tel" inputmode="tel" pattern="^08[0-9]{8,12}$"
                                         aria-describedby="bantuanWa" placeholder="081234567890" required>
-                                    <div id="bantuanWa" class="form-text chika-muted">Awali dengan 08 (10–14 digit
-                                        angka).</div>
+                                    <div id="bantuanWa" class="form-text chika-muted">Awali dengan 08 (10–14 digit angka).</div>
+                                    <small id="errWa" class="text-danger d-block mt-1"></small>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="emailPemesan" class="form-label fw-semibold">Email Konfirmasi *</label>
                                     <input type="email" class="form-control chika-input" id="emailPemesan" name="email"
                                         autocomplete="email" inputmode="email" aria-describedby="bantuanEmail"
                                         placeholder="nama@email.com" required>
-                                    <div id="bantuanEmail" class="form-text chika-muted">Untuk bukti pencatatan pesanan.
-                                    </div>
+                                    <div id="bantuanEmail" class="form-text chika-muted">Untuk bukti pencatatan pesanan.</div>
+                                    <small id="errEmail" class="text-danger d-block mt-1"></small>
                                 </div>
                             </div>
 
@@ -93,6 +94,8 @@
                                         aria-describedby="bantuanTanggal" required>
                                     <div id="bantuanTanggal" class="form-text chika-muted">Acara besar minimal H-7.
                                     </div>
+                                    <small id="infoJadwal" class="chika-accent-text d-block mt-1"></small>
+                                    <small id="errTanggal" class="text-danger d-block mt-1"></small>
                                 </div>
                                 <div class="col-md-7">
                                     <label for="pilihanMenu" class="form-label fw-semibold">Pilih Menu *</label>
