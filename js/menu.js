@@ -3,7 +3,7 @@
  * Halaman: menu.html
  */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Seleksi elemen DOM yang dibutuhkan
+  // Elemen
   const inputCari = document.getElementById("cari-menu");
   const tombolReset = document.getElementById("reset-cari-menu");
   const statusPencarian = document.getElementById("status-pencarian");
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const itemMenuList = daftarMenu.querySelectorAll(":scope > div");
   const totalMenu = itemMenuList.length;
 
-  // 2. Fungsi utama untuk menyaring kartu menu di DOM
+  // Main function untuk menyaring kartu menu *
   function filterMenu() {
     const kataKunci = inputCari.value.trim().toLowerCase();
     let jumlahCocok = 0;
@@ -33,8 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
         judul.includes(kataKunci) ||
         deskripsi.includes(kataKunci) ||
         label.includes(kataKunci);
-
-      // Sembunyikan pembungkus kolom grid jika tidak cocok agar layout tidak bolong
       kolom.classList.toggle("d-none", !cocok);
 
       if (cocok) {
@@ -42,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // 3. Update status hasil, tombol reset, dan pesan kosong di DOM
+    // Update status hasil, tombol reset, dan pesan kosong *
     tombolReset.classList.toggle("d-none", kataKunci === "");
 
     if (kataKunci === "") {
@@ -58,14 +56,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 4. Fungsi untuk mengosongkan pencarian
+  // function to reset pencarian
   function resetPencarian() {
     inputCari.value = "";
     filterMenu();
     inputCari.focus();
   }
 
-  // 5. Event Listener saat mengetik atau menekan tombol reset
+  //Event 
   inputCari.addEventListener("input", filterMenu);
   tombolReset?.addEventListener("click", resetPencarian);
   tombolTampilkanSemua?.addEventListener("click", resetPencarian);

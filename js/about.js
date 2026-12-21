@@ -1,9 +1,5 @@
-/**
- * Fitur Spotlight Focus & Blur (Scroll + Mouse + Keyboard Arrow)
- * Halaman: about.html
- */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Ambil semua section utama di dalam #konten-utama
+  // Take section
   const sections = Array.from(document.querySelectorAll("#konten-utama > section"));
   if (sections.length === 0) return;
 
@@ -14,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pasang class dasar untuk transisi CSS
   sections.forEach((sec) => sec.classList.add("spotlight-section"));
 
-  // 2. Fungsi untuk mengaktifkan 1 section dan nge-blur section lainnya di DOM
+  // Fungsi untuk mengaktifkan 1 section dan nge-blur section lainnya *
   function setActiveSection(index) {
     if (index < 0 || index >= sections.length) return;
     activeIndex = index;
@@ -27,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Auto-Aim saat Scroll (mendeteksi section yang melewati titik tengah layar)
+  // Auto-Aim saat Scroll (mendeteksi section yang melewati titik tengah layar)
   function deteksiSectionSaatScroll() {
     if (isArrowScrolling) return;
 
@@ -57,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Pakai requestAnimationFrame supaya scroll tetap ringan
+  // Pakai requestAnimationFrame
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (!ticking) {
@@ -69,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, { passive: true });
 
-  // 4. Auto-Aim saat Mouse diarahkan atau diklik ke suatu section
+  // Auto-Aim saat Mouse diarahkan atau diklik ke suatu section
   sections.forEach((sec, i) => {
     sec.addEventListener("mouseenter", () => {
       if (!isArrowScrolling) {
@@ -82,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Navigasi Keyboard (ArrowUp / ArrowDown) + Smooth Scroll
+  // Navigasi Keyboard (ArrowUp / ArrowDown) + Smooth Scroll
   window.addEventListener("keydown", (e) => {
     const tagAktif = document.activeElement?.tagName;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(tagAktif)) return;
