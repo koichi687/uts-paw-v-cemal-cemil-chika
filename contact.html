@@ -43,7 +43,7 @@
     <main id="konten-utama" class="py-5">
         <div class="container">
             <section class="mb-4" aria-labelledby="judul-kontak">
-                <h1 class="hero-title">Hubungi <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
+                <h1 id="judul-kontak" class="hero-title">Hubungi <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
                 <p class="chika-muted mb-0">
                     Ada pertanyaan seputar ketersediaan stok, paket acara kampus, atau lokasi pengambilan pesanan? Admin
                     kami siap membantu.
@@ -65,7 +65,7 @@
                         <div class="chika-icon-box mb-3" aria-hidden="true">LOC</div>
                         <h2 class="h5 mb-2">Lokasi Dapur</h2>
                         <p class="chika-muted mb-2">Pengambilan pesanan langsung:</p>
-                        <p class="fw-bold mb-0">Surabaya, Jawa Timur</p>
+                        <p class="fw-bold mb-0">Gunung Anyar, Surabaya Timur</p>
                     </article>
                 </div>
 
@@ -73,7 +73,7 @@
                     <article class="chika-card p-4 h-100">
                         <div class="chika-icon-box mb-3" aria-hidden="true">JAM</div>
                         <h2 class="h5 mb-2">Jam Operasional</h2>
-                        <p class="mb-1">Senin – Sabtu: <strong>08.00 – 20.00</strong></p>
+                        <p class="mb-1">Senin – Sabtu: <strong>07.30 – 18.00 WIB</strong></p>
                         <p class="chika-muted mb-0">Minggu: Khusus Pre-Order Acara</p>
                     </article>
                 </div>
@@ -97,18 +97,20 @@
                             sama konsumsi acara.
                         </p>
 
-                        <form action="terima-kasih.html" method="get">
+                        <form id="formKontak" action="terima-kasih.html" method="get" novalidate>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <label for="namaKontak" class="form-label fw-semibold">Nama Anda *</label>
                                     <input type="text" class="form-control chika-input" id="namaKontak" name="nama"
                                         autocomplete="name" minlength="3" placeholder="Masukkan nama Anda" required>
+                                    <small id="errNama" class="text-danger d-block mt-1"></small>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="kontakBalasan" class="form-label fw-semibold">Nomor WhatsApp *</label>
                                     <input type="tel" class="form-control chika-input" id="kontakBalasan"
                                         name="whatsapp" autocomplete="tel" inputmode="tel" pattern="^08[0-9]{8,12}$"
                                         placeholder="081234567890" required>
+                                    <small id="errWa" class="text-danger d-block mt-1"></small>
                                 </div>
                             </div>
 
@@ -130,6 +132,7 @@
                                     required></textarea>
                                 <div id="bantuanPesan" class="form-text chika-muted">Minimal 10 karakter agar Admin
                                     mudah memahami kebutuhan Anda.</div>
+                                <small id="errPesan" class="text-danger d-block mt-1"></small>
                             </div>
 
                             <button type="submit" class="btn-chika-primary">Kirim Pesan</button>
