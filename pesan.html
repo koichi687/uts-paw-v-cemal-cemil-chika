@@ -44,7 +44,7 @@
         <div class="container">
             <section class="mb-4" aria-labelledby="judul-pesan">
                 <span class="chika-badge mb-2">Pre-Order &amp; Katering</span>
-                <h1 class="hero-title">Pesan Camilan di <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
+                <h1 id="judul-pesan" class="hero-title">Pesan Camilan di <span class="text-highlight">Cemal-Cemil-Chika</span></h1>
                 <p class="chika-muted mb-0">
                     Isi formulir di bawah ini untuk memesan jajanan harian, stok frozen food, maupun paket acara.
                 </p>
@@ -53,11 +53,11 @@
             <div class="row g-4 align-items-start">
                 <div class="col-lg-7">
                     <section class="chika-card p-4 p-md-5" aria-labelledby="judul-form-order">
-                        <span class="chika-card-tag">Made by Order</span>
+                        <span class="badge-accent mb-2">Made by Order</span>
                         <h2 id="judul-form-order" class="h4 mb-4">Formulir Pemesanan</h2>
 
-                        <form id="formPesan" action="terima-kasih.html" method="get" novalidate></form>
-                        <div class="mb-3">
+                        <form id="formPesan" action="terima-kasih.html" method="get" novalidate>
+                            <div class="mb-3">
                                 <label for="namaPemesan" class="form-label fw-semibold">Nama Lengkap *</label>
                                 <input type="text" class="form-control chika-input" id="namaPemesan" name="nama"
                                     autocomplete="name" minlength="3" aria-describedby="bantuanNama"
@@ -73,7 +73,8 @@
                                     <input type="tel" class="form-control chika-input" id="noWa" name="whatsapp"
                                         autocomplete="tel" inputmode="tel" pattern="^08[0-9]{8,12}$"
                                         aria-describedby="bantuanWa" placeholder="081234567890" required>
-                                    <div id="bantuanWa" class="form-text chika-muted">Awali dengan 08 (10–14 digit angka).</div>
+                                    <div id="bantuanWa" class="form-text chika-muted">Awali dengan 08 (10–14 digit
+                                        angka).</div>
                                     <small id="errWa" class="text-danger d-block mt-1"></small>
                                 </div>
                                 <div class="col-md-6">
@@ -81,7 +82,8 @@
                                     <input type="email" class="form-control chika-input" id="emailPemesan" name="email"
                                         autocomplete="email" inputmode="email" aria-describedby="bantuanEmail"
                                         placeholder="nama@email.com" required>
-                                    <div id="bantuanEmail" class="form-text chika-muted">Untuk bukti pencatatan pesanan.</div>
+                                    <div id="bantuanEmail" class="form-text chika-muted">Untuk bukti pencatatan pesanan.
+                                    </div>
                                     <small id="errEmail" class="text-danger d-block mt-1"></small>
                                 </div>
                             </div>
@@ -90,8 +92,9 @@
                                 <div class="col-md-5">
                                     <label for="tanggalAmbil" class="form-label fw-semibold">Tanggal Dibutuhkan
                                         *</label>
+                                    <!-- Pakai aria-required agar :invalid:not(:placeholder-shown) di style.css tidak memerahkan input saat kosong -->
                                     <input type="date" class="form-control chika-input" id="tanggalAmbil" name="tanggal"
-                                        aria-describedby="bantuanTanggal" required>
+                                        aria-describedby="bantuanTanggal" aria-required="true">
                                     <div id="bantuanTanggal" class="form-text chika-muted">Acara besar minimal H-7.
                                     </div>
                                     <small id="infoJadwal" class="chika-accent-text d-block mt-1"></small>
@@ -99,15 +102,19 @@
                                 </div>
                                 <div class="col-md-7">
                                     <label for="pilihanMenu" class="form-label fw-semibold">Pilih Menu *</label>
-                                    <select class="form-select chika-input" id="pilihanMenu" name="menu" required>
+                                    <select class="form-select chika-input" id="pilihanMenu" name="menu"
+                                        aria-required="true">
                                         <option value="" selected disabled>-- Pilih menu andalan --</option>
-                                        <option value="Martabak Mie">Martabak Mie</option>
-                                        <option value="Siomay Ayam">Siomay Ayam</option>
+                                        <option value="Siomay Ayam Kukus">Siomay Ayam Kukus</option>
+                                        <option value="Martabak Mie Telur">Martabak Mie Telur</option>
+                                        <option value="Sempol Ayam">Sempol Ayam</option>
+                                        <option value="Pastel Ayam &amp; Mie">Pastel Ayam &amp; Mie</option>
+                                        <option value="Risol Ragout Ayam">Risol Ragout Ayam</option>
                                         <option value="Donat Cokelat">Donat Cokelat</option>
-                                        <option value="Pastel Ayam Sayur">Pastel Ayam Sayur</option>
-                                        <option value="Risoles Mayo">Risoles Mayo</option>
+                                        <!-- Tambahkan sisa varian menu sesuai katalog menu.html (cireng, tahu walik, tahu kocek, donat keju, bomboloni, kue lumpur) -->
                                         <option value="Paket Snack Box Acara">Paket Snack Box Acara (Custom)</option>
                                     </select>
+                                    <small id="errMenu" class="text-danger d-block mt-1"></small>
                                 </div>
                             </div>
 
@@ -119,6 +126,7 @@
                                         required>
                                     <div id="bantuanJumlah" class="form-text chika-muted">Minimal 1, maksimal 500 porsi.
                                     </div>
+                                    <small id="errJumlah" class="text-danger d-block mt-1"></small>
                                 </div>
                                 <div class="col-md-7">
                                     <label for="metodeKirim" class="form-label fw-semibold">Metode Pengambilan *</label>
@@ -130,7 +138,7 @@
                                 </div>
                             </div>
 
-                            <fieldset class="mb-3 chika-check-group">
+                            <fieldset class="mb-3 p-3 border rounded-3">
                                 <legend class="col-form-label fw-semibold pt-0">Kondisi Penyajian *</legend>
                                 <div class="d-flex flex-wrap gap-4">
                                     <div class="form-check">
@@ -146,7 +154,7 @@
                                 </div>
                             </fieldset>
 
-                            <fieldset class="mb-3 chika-check-group">
+                            <fieldset class="mb-3 p-3 border rounded-3">
                                 <legend class="col-form-label fw-semibold pt-0">Kelengkapan Tambahan (Opsional)</legend>
                                 <div class="d-flex flex-wrap gap-4">
                                     <div class="form-check">
@@ -164,14 +172,15 @@
                                 </div>
                             </fieldset>
 
-                            <div class="mb-3">
+                            <div id="grupAlamat" class="mb-3 d-none">
                                 <label for="alamatKirim" class="form-label fw-semibold">Alamat Lengkap / Titik
-                                    Antar</label>
+                                    Antar *</label>
                                 <textarea class="form-control chika-input" id="alamatKirim" name="alamat" rows="2"
                                     autocomplete="street-address" aria-describedby="bantuanAlamat"
                                     placeholder="Isi alamat lengkap jika menggunakan kurir instan..."></textarea>
-                                <div id="bantuanAlamat" class="form-text chika-muted">Kosongkan jika ambil sendiri di
-                                    dapur.</div>
+                                <div id="bantuanAlamat" class="form-text chika-muted">Wajib diisi jika menggunakan kurir
+                                    instan.</div>
+                                <small id="errAlamat" class="text-danger d-block mt-1"></small>
                             </div>
 
                             <div class="mb-4">
@@ -200,7 +209,7 @@
                         </ul>
                     </div>
 
-                    <div class="chika-card p-4">
+                    <div class="chika-card p-4 mb-4">
                         <h3 class="h5 mb-2">Ingin Pesan Instan?</h3>
                         <p class="chika-muted mb-3">
                             Menu harian Cemal-Cemil-Chika juga tersedia di gerai online <strong>ShopeeFood</strong>
@@ -210,6 +219,16 @@
                             <a href="menu.html" class="btn-chika-primary">Lihat Daftar Menu</a>
                             <a href="contact.html" class="btn-chika-outline">Tanya Admin</a>
                         </div>
+                    </div>
+
+                    <div class="chika-card p-4">
+                        <h3 class="h5 mb-3">Alur Pemesanan</h3>
+                        <ol class="ps-3 mb-0 d-grid gap-2">
+                            <li>Isi formulir pesanan dan pastikan nomor WhatsApp aktif.</li>
+                            <li>Admin mengecek jadwal dapur dan mengirim rincian harga via WA.</li>
+                            <li>Konfirmasi pembayaran agar pesanan masuk antrean produksi.</li>
+                            <li>Pesanan siap diambil atau dikirim sesuai tanggal pilihanmu.</li>
+                        </ol>
                     </div>
                 </aside>
             </div>
@@ -223,6 +242,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/pesan.js" defer></script>
 </body>
 
 </html>

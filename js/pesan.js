@@ -13,11 +13,12 @@ const minTanggal = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2
 tglInput.min = minTanggal;
 
 function setError(input, idErr, teks) {
-  document.querySelector(idErr).textContent = teks;
+  const elErr = document.querySelector(idErr);
+  elErr.textContent = teks;
   input.setAttribute("aria-invalid", teks ? "true" : "false");
+  input.classList.toggle("is-invalid", Boolean(teks));
 }
 
-// Muncul/sembunyikan kolom alamat sesuai metode pengambilan
 function aturAlamat() {
   const pakaiKurir = kirimSelect.value.includes("Kurir");
   grupAlamat.classList.toggle("d-none", !pakaiKurir);
@@ -26,7 +27,6 @@ function aturAlamat() {
   }
 }
 
-// Pengingat halus H-3 (harian) dan H-7 (acara / >= 20 porsi)
 function hitungSelisihHari(tglStr) {
   if (!tglStr) return null;
   const [y, m, d] = tglStr.split("-").map(Number);
@@ -65,6 +65,9 @@ form.addEventListener("reset", () => {
     });
     form.querySelectorAll("[aria-invalid]").forEach((el) => {
       el.setAttribute("aria-invalid", "false");
+    });
+    form.querySelectorAll(".is-invalid").forEach((el) => {
+      el.classList.remove("is-invalid");
     });
     infoJadwal.textContent = "";
     aturAlamat();
