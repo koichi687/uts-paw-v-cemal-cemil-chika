@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const daftarFaq = [
-    ["Jam buka dapur?", "Buka Senin – Sabtu pukul 08.00 – 20.00 WIB. Minggu khusus Pre-Order acara."],
-    ["Lokasi & pengiriman?", "Dapur di Surabaya. Bisa ambil langsung, kurir instan, atau ShopeeFood: Cemal-Cemil-Chika."],
+    ["Jam buka dapur?", "Buka Senin – Sabtu pukul 07.30 – 18.00 WIB. Minggu khusus Pre-Order acara."],
+    ["Lokasi & pengiriman?", "Dapur di Gunung Anyar, Surabaya Timur. Bisa ambil langsung, kurir instan, atau ShopeeFood: Cemal-Cemil-Chika."],
     ["Minimal order?", "Harian disarankan H-3 (min. 5 pcs/item). Acara besar min. 20 box dan pesan H-7."],
     ["Menu andalan?", "Siomay Ayam, Cireng Isi, Sempol, Martabak Mie, Pastel, Risol Ragout, dan Donat (matang & frozen)."],
     ["Cara pesan?", "Isi formulir di halaman Pesan atau hubungi Admin WA (+62 812-3456-7890)."]

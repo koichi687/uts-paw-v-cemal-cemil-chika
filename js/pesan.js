@@ -125,4 +125,35 @@ form.addEventListener("submit", (e) => {
   window.location.href = "terima-kasih.html";
 });
 
+// Isi otomatis form dari parameter URL (mis. pesan.html?menu=...&jumlah=...&kondisi=...)
+const paramsUrl = new URLSearchParams(window.location.search);
+const paramMenu = paramsUrl.get("menu");
+if (paramMenu) {
+  const opsiCocok = Array.from(menuSelect.options).find(
+    (opt) => opt.value.toLowerCase() === paramMenu.trim().toLowerCase()
+  );
+  if (opsiCocok) {
+    menuSelect.value = opsiCocok.value;
+  }
+}
+
+const paramJumlah = parseInt(paramsUrl.get("jumlah"), 10);
+if (!Number.isNaN(paramJumlah) && paramJumlah >= 1 && paramJumlah <= 500) {
+  jumlahInput.value = String(paramJumlah);
+}
+
+const paramKondisi = paramsUrl.get("kondisi");
+if (paramKondisi) {
+  const radioCocok = Array.from(form.querySelectorAll('input[name="kondisi"]')).find(
+    (r) => r.value.toLowerCase() === paramKondisi.trim().toLowerCase()
+  );
+  if (radioCocok) radioCocok.checked = true;
+}
+
+const paramCatatan = paramsUrl.get("catatan");
+if (paramCatatan && form.elements.catatan) {
+  form.elements.catatan.value = paramCatatan;
+}
+
 aturAlamat();
+cekInfoJadwal();

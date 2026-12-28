@@ -76,10 +76,9 @@
         <div class="row g-4 align-items-center">
           <div class="col-lg-7">
             <figure class="card border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <!-- Syarat Wajib D4: Gambar Responsif dengan srcset dan sizes -->
+              <!-- Gambar Dapur -->
               <img
                 src="img/dapur-cemal-cemil.jpg"
-                srcset="img/dapur-cemal-cemil.jpg 800w, img/dapur-cemal-cemil.jpg 400w"
                 sizes="(max-width: 768px) 100vw, 700px"
                 alt="Suasana dapur Cemal-Cemil-Chika saat menyiapkan pesanan pelanggan"
                 width="800"
@@ -111,144 +110,502 @@
       </div>
     </section>
 
-    <!-- 3. Seksi Galeri Sajian & Pesanan Ramai (Grid Foto A5) -->
+    <!-- 3. Seksi Galeri Sajian & Pesanan Ramai (Filter, Favorit, Load More, Slideshow, Lightbox) -->
     <section class="section-padding" aria-labelledby="judul-sajian">
       <div class="container">
-        <div class="text-center mb-5">
+        <div class="text-center mb-4">
           <span class="section-tag">Dokumentasi Pesanan</span>
           <h2 id="judul-sajian" class="section-title">Koleksi Momen Hidangan Dapur</h2>
-          <p class="section-desc">Berbagai varian camilan lezat yang siap melengkapi waktu santai maupun acara spesial Anda.</p>
+          <p class="section-desc">Berbagai varian camilan lezat yang siap melengkapi waktu santai maupun acara spesial Anda. Klik foto untuk memperbesar atau tekan ikon hati untuk menyimpan favorit.</p>
         </div>
 
-        <div class="row g-4">
+        <!-- Bar Kontrol Filter Kategori & Mode Tampilan -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div id="galeriFilterBar" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori foto galeri">
+            <button type="button" class="gallery-filter-btn is-active" data-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="gallery-filter-btn" data-filter="favorit" aria-pressed="false">
+              <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i> Favorit (<span id="countFavorit">0</span>)
+            </button>
+            <button type="button" class="gallery-filter-btn" data-filter="gorengan-gurih" aria-pressed="false">Gorengan Gurih</button>
+            <button type="button" class="gallery-filter-btn" data-filter="pedas" aria-pressed="false">Pedas</button>
+            <button type="button" class="gallery-filter-btn" data-filter="kue-manis" aria-pressed="false">Kue Manis</button>
+            <button type="button" class="gallery-filter-btn" data-filter="menu-baru" aria-pressed="false">Menu Baru</button>
+            <button type="button" class="gallery-filter-btn" data-filter="frozen-food" aria-pressed="false">Frozen Food</button>
+          </div>
+
+          <div class="d-flex align-items-center gap-2" role="group" aria-label="Mode tampilan galeri">
+            <button type="button" id="btnModeGrid" class="gallery-filter-btn is-active" aria-pressed="true">
+              <i class="bi bi-grid-fill" aria-hidden="true"></i> Grid
+            </button>
+            <button type="button" id="btnModeSlide" class="gallery-filter-btn" aria-pressed="false">
+              <i class="bi bi-collection-play-fill" aria-hidden="true"></i> Slideshow
+            </button>
+          </div>
+        </div>
+
+        <p id="statusGaleri" class="small text-muted mb-4" aria-live="polite">Menampilkan 9 dari 18 foto.</p>
+
+        <!-- Pesan Kosong -->
+        <div id="galeriKosong" class="text-center py-5 chika-card mb-4 d-none">
+          <i class="bi bi-heart fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+          <p class="mb-3 text-muted">Belum ada foto yang cocok dengan filter ini.</p>
+          <button type="button" id="btnResetFilterGaleri" class="btn-chika-primary">Tampilkan Semua Foto</button>
+        </div>
+
+        <!-- Mode Slideshow Otomatis -->
+        <div id="galeriSlideshow" class="gallery-slideshow mb-4 d-none" aria-label="Slideshow galeri foto">
+          <div class="slideshow-stage">
+            <img id="slideImg" src="img/menu/somay-ayam.jpeg" alt="Siomay ayam kukus lembut disajikan hangat" />
+            <button type="button" id="slidePrev" class="slideshow-ctrl-btn prev" aria-label="Foto sebelumnya">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="slideNext" class="slideshow-ctrl-btn next" aria-label="Foto berikutnya">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="p-3 p-md-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <span id="slideBadge" class="badge-accent mb-2">Best Seller</span>
+              <h3 id="slideJudul" class="h5 font-fredoka mb-1">Siomay Ayam Kukus</h3>
+              <p id="slideDesc" class="small text-muted mb-0">Siap santap hangat dengan saus racikan spesial.</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span id="slideCounter" class="small text-muted me-1">1 / 18</span>
+              <button type="button" id="slideTogglePlay" class="btn-chika-outline" aria-pressed="true">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i> Jeda
+              </button>
+              <a id="slidePesanLink" href="pesan.html?menu=Siomay%20Ayam%20Kukus" class="btn-chika-primary">
+                <i class="bi bi-cart-plus" aria-hidden="true"></i> Pesan Menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Foto (18 Aset Unik) -->
+        <div id="gridGaleri" class="row g-4">
           <!-- Foto 1: Siomay Ayam -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="siomay-ayam" data-kategori="gorengan-gurih" data-label-kategori="Gorengan &amp; Gurih" data-menu="Siomay Ayam Kukus">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Siomay Ayam Kukus">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Siomay Ayam Kukus ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/somay-ayam.jpeg" alt="Siomay ayam kukus lembut disajikan hangat" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Best Seller • Klik untuk detail</span>
+                </div>
                 <span class="badge-accent card-tag">Best Seller</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Siomay Ayam Kukus</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Siomay Ayam Kukus</h3>
                 <p class="small text-muted mb-0">Siap santap hangat dengan saus racikan spesial.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 2: Martabak Mie Telur -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="martabak-mie" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Martabak Mie Telur">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Martabak Mie Telur">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Martabak Mie Telur ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/martabak.jpeg" alt="Martabak mie telur gurih garing" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Menu Nostalgia • Klik untuk detail</span>
+                </div>
                 <span class="badge-chika card-tag">Menu Nostalgia</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Martabak Mie Telur</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Martabak Mie Telur</h3>
                 <p class="small text-muted mb-0">Garing di luar, gurih lembut di dalam.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 3: Sempol Ayam Balut Telur -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="sempol-ayam" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Sempol Ayam">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Sempol Ayam Balut Telur">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Sempol Ayam Balut Telur ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/sempol.jpeg" alt="Sempol ayam balut telur renyah gurih" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Favorit Acara • Klik untuk detail</span>
+                </div>
                 <span class="badge-accent card-tag">Favorit Acara</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Sempol Ayam Balut Telur</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Sempol Ayam Balut Telur</h3>
                 <p class="small text-muted mb-0">Cemilan tusuk favorit anak-anak hingga dewasa.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 4: Pastel Isi Ayam & Mie -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="pastel-ayam" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Pastel Ayam & Mie">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Pastel Ayam dan Mie">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Pastel Ayam & Mie ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/pastel-isi-ayam-dan-mie.jpeg" alt="Pastel isi ayam dan mie berulir rapi" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Isian Padat • Klik untuk detail</span>
+                </div>
                 <span class="badge-chika card-tag">Isian Padat</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Pastel Ayam &amp; Mie</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Pastel Ayam &amp; Mie</h3>
                 <p class="small text-muted mb-0">Pastel renyah klasik untuk suguhan tamu.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 5: Risol Ragout Ayam -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="risol-ragout" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Risol Ragout Ayam">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Risol Ragout Ayam">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Risol Ragout Ayam ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/risol-rogout.jpeg" alt="Risol ragout ayam sayur berbalut tepung panir" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Creamy • Klik untuk detail</span>
+                </div>
                 <span class="badge-accent card-tag">Creamy</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Risol Ragout Ayam</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Risol Ragout Ayam</h3>
                 <p class="small text-muted mb-0">Tekstur creamy gurih yang lumer di mulut.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 6: Tahu Walik Krispi -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="tahu-walik" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Tahu Walik Krispi">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Tahu Walik Krispi">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Tahu Walik Krispi ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/tahu-walik.jpeg" alt="Tahu walik goreng krispi isi bakso ayam" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Super Krispi • Klik untuk detail</span>
+                </div>
                 <span class="badge-chika card-tag">Super Krispi</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Tahu Walik Krispi</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Tahu Walik Krispi</h3>
                 <p class="small text-muted mb-0">Sensasi garing luar dengan isian kenyal gurih.</p>
               </figcaption>
             </figure>
           </div>
 
-          <!-- Foto 7: Aneka Cireng Isi Pedas -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <!-- Foto 7: Cireng Isi Ayam Pedas -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="cireng-pedas" data-kategori="pedas gorengan-gurih" data-label-kategori="Pedas Gurih" data-menu="Cireng Isi Ayam Pedas">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Cireng Isi Ayam Pedas">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Cireng Isi Ayam Pedas ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/cireng-isi-ayam-pedas.jpeg" alt="Cireng isi ayam pedas gurih mantap" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Pedas Gurih • Klik untuk detail</span>
+                </div>
                 <span class="badge-accent card-tag">Pedas Gurih</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Aneka Cireng Isi</h3>
-                <p class="small text-muted mb-0">Pilihan isian ayam pedas, suwir, keju, dan usus.</p>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Cireng Isi Ayam Pedas</h3>
+                <p class="small text-muted mb-0">Kulit kenyal renyah dengan isian ayam suwir pedas.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 8: Donat Kentang Cokelat Meses -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="donat-coklat" data-kategori="kue-manis" data-label-kategori="Kue Manis" data-menu="Donat Cokelat">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Donat Kentang Meses">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Donat Kentang Meses ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/donat-coklat.jpeg" alt="Donat kentang empuk bertabur meses cokelat" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Kue Manis • Klik untuk detail</span>
+                </div>
                 <span class="badge-chika card-tag">Kue Manis</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Donat Kentang Meses</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Donat Kentang Meses</h3>
                 <p class="small text-muted mb-0">Kue manis tradisional bertekstur empuk pulen.</p>
               </figcaption>
             </figure>
           </div>
 
           <!-- Foto 9: Donat Bomboloni -->
-          <div class="col-md-6 col-lg-4">
-            <figure class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden mb-0">
-              <div class="menu-card-visual">
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="donat-bomboloni" data-kategori="kue-manis" data-label-kategori="Kue Manis" data-menu="Donat Bomboloni">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Donat Bomboloni">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Donat Bomboloni ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
                 <img src="img/menu/donat-bomboloni.jpeg" alt="Donat bomboloni isi selai lumer bertabur gula" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Isi Lumer • Klik untuk detail</span>
+                </div>
                 <span class="badge-accent card-tag">Isi Lumer</span>
               </div>
-              <figcaption class="p-3 bg-white">
-                <h3 class="h6 font-fredoka text-primary-dark mb-1">Donat Bomboloni</h3>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Donat Bomboloni</h3>
                 <p class="small text-muted mb-0">Isian selai melimpah dengan taburan gula halus.</p>
               </figcaption>
             </figure>
           </div>
+
+          <!-- Foto 10: Cireng Isi Ayam Suwir Gurih -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="cireng-suwir" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Cireng Ayam Suwir Gurih">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Cireng Ayam Suwir Gurih">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Cireng Ayam Suwir Gurih ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/cireng-isi-ayam-suwir.jpeg" alt="Cireng isi ayam suwir bumbu daun jeruk" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Gurih Original • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Gurih Original</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Cireng Ayam Suwir Gurih</h3>
+                <p class="small text-muted mb-0">Isian ayam suwir tanpa pedas dengan rempah daun jeruk.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 11: Cireng Isi Keju -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="cireng-keju" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Cireng Isi Keju">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Cireng Isi Keju">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Cireng Isi Keju ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/cireng-isi-keju.jpeg" alt="Cireng isi keju lumer hangat" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Keju Lumer • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Keju Lumer</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Cireng Isi Keju</h3>
+                <p class="small text-muted mb-0">Paduan cireng kenyal dengan keju gurih meleleh.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 12: Cireng Isi Usus Pedas -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="cireng-usus" data-kategori="pedas gorengan-gurih" data-label-kategori="Pedas Gurih" data-menu="Cireng Isi Usus Pedas">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Cireng Isi Usus Pedas">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Cireng Isi Usus Pedas ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/cireng-isi-usus.jpeg" alt="Cireng isi usus tumis pedas meresap" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Pedas Nampol • Klik untuk detail</span>
+                </div>
+                <span class="badge-accent card-tag">Pedas Nampol</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Cireng Isi Usus Pedas</h3>
+                <p class="small text-muted mb-0">Tumisan usus bersih berbumbu pedas meresap.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 13: Tahu Kocek Gurih -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="tahu-kocek" data-kategori="menu-baru pedas" data-label-kategori="Menu Baru" data-menu="Tahu Kocek Gurih">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Tahu Kocek Gurih">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Tahu Kocek Gurih ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/tahu-kocek-menubaru.png" alt="Tahu kocek bumbu cabai ulek gurih" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Menu Baru • Klik untuk detail</span>
+                </div>
+                <span class="badge-accent card-tag">Menu Baru</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Tahu Kocek Gurih</h3>
+                <p class="small text-muted mb-0">Tahu empuk dipadu ulekan cabai dan rempah segar.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 14: Donat Tabur Keju -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="donat-keju" data-kategori="kue-manis" data-label-kategori="Kue Manis" data-menu="Donat Tabur Keju">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Donat Tabur Keju">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Donat Tabur Keju ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/donat-keju.jpeg" alt="Donat kentang empuk dengan taburan keju parut" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Kue Manis • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Kue Manis</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Donat Tabur Keju</h3>
+                <p class="small text-muted mb-0">Olesan butter manis dengan parutan keju cheddar.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 15: Kue Lumpur Kentang -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="kue-lumpur" data-kategori="kue-manis" data-label-kategori="Kue Manis" data-menu="Kue Lumpur Kentang">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Kue Lumpur Kentang">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Kue Lumpur Kentang ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/kue-lumpur.jpeg" alt="Kue lumpur kentang tradisional topping kismis" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Kue Tradisional • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Kue Tradisional</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Kue Lumpur Kentang</h3>
+                <p class="small text-muted mb-0">Beraroma pandan dan vanila dengan topping kismis.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 16: Martabak Telur Mini -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="martabak-mini" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Martabak Telur Mini">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Martabak Telur Mini">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Martabak Telur Mini ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/martabak-telur-mini.jpeg" alt="Martabak telur mini renyah isi daun bawang" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Porsi Praktis • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Porsi Praktis</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Martabak Telur Mini</h3>
+                <p class="small text-muted mb-0">Praktis dan gurih untuk isian snack box acara.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 17: Sosis Solo Ayam -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="sosis-solo" data-kategori="gorengan-gurih" data-label-kategori="Gorengan Gurih" data-menu="Sosis Solo Ayam">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Sosis Solo Ayam">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Sosis Solo Ayam ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/Sosis-solo.jpeg" alt="Sosis solo dadar isi ayam suwir gurih" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Klasik Gurih • Klik untuk detail</span>
+                </div>
+                <span class="badge-accent card-tag">Klasik Gurih</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Sosis Solo Ayam</h3>
+                <p class="small text-muted mb-0">Kulit dadar lembut dengan isian ayam suwir manis gurih.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Foto 18: Risol Frozen Food -->
+          <div class="col-md-6 col-lg-4" data-galeri-item data-id="risol-frozen" data-kategori="frozen-food" data-label-kategori="Frozen Food" data-menu="Risol Ragout Ayam">
+            <figure class="gallery-card h-100 mb-0">
+              <div class="menu-card-visual gallery-img-wrap" role="button" tabindex="0" aria-label="Perbesar foto Risol Frozen Siap Goreng">
+                <button type="button" class="gallery-fav-btn" aria-pressed="false" aria-label="Simpan Risol Frozen Siap Goreng ke favorit">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+                <img src="img/menu/risol-frozen.jpeg" alt="Kemasan risol frozen higienis siap goreng" class="food-avatar" width="400" height="300" loading="lazy" />
+                <div class="gallery-overlay" aria-hidden="true">
+                  <i class="bi bi-zoom-in"></i>
+                  <span>Frozen Food • Klik untuk detail</span>
+                </div>
+                <span class="badge-chika card-tag">Frozen Food</span>
+              </div>
+              <figcaption class="p-3">
+                <h3 class="h6 font-fredoka mb-1">Risol Frozen Siap Goreng</h3>
+                <p class="small text-muted mb-0">Dikemas rapi &amp; higienis, praktis disimpan di freezer.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Tombol Muat Lebih Banyak -->
+        <div class="text-center mt-5">
+          <button type="button" id="btnMuatLebih" class="btn-chika-outline">
+            <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Muat Lebih Banyak (9 Foto Lainnya)
+          </button>
         </div>
       </div>
     </section>
+
+    <!-- Modal Lightbox Pratinjau Foto -->
+    <div class="modal fade chika-lightbox-modal" id="galeriLightbox" tabindex="-1" aria-labelledby="lbJudul" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content overflow-hidden">
+          <div class="modal-header border-0 pb-2">
+            <span id="lbBadge" class="badge-accent">Best Seller</span>
+            <span id="lbCounter" class="small text-muted ms-3">1 / 18</span>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup pratinjau foto"></button>
+          </div>
+          <div class="chika-lightbox-stage">
+            <img id="lbImg" src="img/menu/somay-ayam.jpeg" alt="Pratinjau foto" class="chika-lightbox-img" />
+            <button type="button" id="lbPrev" class="slideshow-ctrl-btn prev" aria-label="Foto sebelumnya">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="lbNext" class="slideshow-ctrl-btn next" aria-label="Foto berikutnya">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="modal-body chika-lightbox-caption d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h3 id="lbJudul" class="h5 font-fredoka mb-1">Siomay Ayam Kukus</h3>
+              <p id="lbDesc" class="small text-muted mb-0">Deskripsi hidangan.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="lbFavBtn" class="btn-chika-outline" aria-pressed="false">
+                <i class="bi bi-heart" aria-hidden="true"></i> Suka
+              </button>
+              <a id="lbPesanLink" href="pesan.html" class="btn-chika-primary">
+                <i class="bi bi-cart-plus" aria-hidden="true"></i> Pesan Menu Ini
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- 4. Seksi Layanan Frozen Food & Kemasan Siap Simpan -->
     <section class="section-padding bg-white" aria-labelledby="judul-kemasan">
@@ -267,13 +624,13 @@
             <span class="section-tag">Praktis &amp; Tahan Lama</span>
             <h2 id="judul-kemasan" class="section-title">Stok Frozen Food di Rumah</h2>
             <p class="mb-3 text-muted">
-              Ingin menikmati camilan hangat kapan pun Anda mau? Kami menyediakan varian beku (*frozen*) yang dikemas higienis dan rapat.
+              Ingin menikmati camilan hangat kapan pun Anda mau? Kami menyediakan varian beku (<em>frozen</em>) yang dikemas higienis dan rapat.
             </p>
             <p class="mb-4 text-muted">
               Cukup simpan di dalam freezer, keluarkan beberapa menit sebelum digoreng, dan Anda bisa menikmati camilan lezat renyah layaknya baru matang dari dapur kami.
             </p>
             <div class="d-flex flex-wrap gap-3">
-              <a href="pesan.html" class="btn-chika-primary">
+              <a href="pesan.html?menu=Risol%20Ragout%20Ayam&amp;kondisi=Frozen%20Food" class="btn-chika-primary">
                 <i class="bi bi-cart-plus"></i> Pesan Varian Frozen
               </a>
               <a href="menu.html" class="btn-chika-outline">
@@ -356,7 +713,7 @@
         <div class="col-lg-3 col-md-6">
           <h3>Dapur Kami</h3>
           <p class="mb-2">
-            <i class="bi bi-geo-alt me-2 text-warning"></i> Sekitar Area Kampus ITATS, Surabaya
+            <i class="bi bi-geo-alt me-2 text-warning"></i> Gunung Anyar, Surabaya Timur
           </p>
           <p class="mb-2">
             <i class="bi bi-whatsapp me-2 text-success"></i> Hubungi via Halaman Kontak
@@ -378,6 +735,12 @@
 
   <!-- Bootstrap 5.3 Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Utilitas Tema & Back to Top -->
+  <script src="js/theme.js"></script>
+  <!-- Interaktivitas Galeri -->
+  <script src="js/galeri.js"></script>
+  <!-- Asisten Tanya Jawab -->
+  <script src="js/bot.js"></script>
 </body>
 
 </html>

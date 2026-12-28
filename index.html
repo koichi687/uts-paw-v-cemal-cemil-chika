@@ -67,9 +67,15 @@
       <div class="container">
         <div class="row align-items-center g-5">
           <div class="col-lg-7">
-            <span class="badge-accent mb-3">
-              <i class="bi bi-stars"></i> Resep Autentik Rumahan Sejak 2018
-            </span>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <span class="badge-accent">
+                <i class="bi bi-stars"></i> Resep Autentik Rumahan Sejak 2018
+              </span>
+              <span id="statusDapur" class="status-dapur-badge" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text">Memeriksa jam operasional...</span>
+              </span>
+            </div>
             <h1 id="judul-hero" class="hero-title">
               Hangatnya Camilan Rumahan,
               <span class="text-highlight">Dibuat Sepenuh Hati</span>
@@ -107,6 +113,38 @@
                 </div>
               </div>
             </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1b. Statistik Singkat Dapur (Animated Counter) -->
+    <section class="stats-strip" aria-label="Statistik singkat Cemal-Cemil-Chika">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-6 col-lg-3">
+            <div class="stat-item">
+              <div class="stat-number" data-start="2000" data-target="2018">2018</div>
+              <p class="stat-label">Berdiri Sejak</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-item">
+              <div class="stat-number" data-start="0" data-target="15" data-suffix="+">15+</div>
+              <p class="stat-label">Varian Menu Pilihan</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-item">
+              <div class="stat-number" data-start="0" data-target="100" data-suffix="%">100%</div>
+              <p class="stat-label">Halal &amp; Higienis</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-item">
+              <div class="stat-number" data-start="0" data-target="500" data-suffix="+">500+</div>
+              <p class="stat-label">Kapasitas Porsi / Order</p>
+            </div>
           </div>
         </div>
       </div>
@@ -162,7 +200,7 @@
               <h3>Siap Pesanan Acara</h3>
               <p>
                 Spesialis snack box untuk rapat, acara kampus, arisan
-                keluarga, syukuran, dan acara naik formal maupun nonformal.
+                keluarga, syukuran, dan acara baik formal maupun nonformal.
               </p>
             </article>
           </div>
@@ -214,7 +252,7 @@
                 </p>
                 <div class="menu-card-footer">
                   <div class="menu-price">Rp - <span>/ pcs</span></div>
-                  <a href="pesan.html" class="btn-chika-primary btn-card-order" aria-label="Pesan Somay Ayam">
+                  <a href="pesan.html?menu=Siomay%20Ayam%20Kukus" class="btn-chika-primary btn-card-order" aria-label="Pesan Somay Ayam">
                     Pesan <i class="bi bi-arrow-right"></i>
                   </a>
                 </div>
@@ -235,7 +273,7 @@
                 </p>
                 <div class="menu-card-footer">
                   <div class="menu-price">Rp - <span>/ biji</span></div>
-                  <a href="pesan.html" class="btn-chika-primary btn-card-order" aria-label="Pesan Martabak Mie">
+                  <a href="pesan.html?menu=Martabak%20Mie%20Telur" class="btn-chika-primary btn-card-order" aria-label="Pesan Martabak Mie">
                     Pesan <i class="bi bi-arrow-right"></i>
                   </a>
                 </div>
@@ -256,7 +294,7 @@
                 </p>
                 <div class="menu-card-footer">
                   <div class="menu-price">Rp - <span>/ biji</span></div>
-                  <a href="pesan.html" class="btn-chika-primary btn-card-order" aria-label="Pesan Sempol Ayam">
+                  <a href="pesan.html?menu=Sempol%20Ayam" class="btn-chika-primary btn-card-order" aria-label="Pesan Sempol Ayam">
                     Pesan <i class="bi bi-arrow-right"></i>
                   </a>
                 </div>
@@ -347,6 +385,40 @@
                   </div>
                 </div>
               </div>
+
+              <!-- Kalkulator Estimasi Cepat Snack Box -->
+              <div class="estimator-card" aria-labelledby="judul-kalkulator-box">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 id="judul-kalkulator-box" class="h6 mb-0">
+                    <i class="bi bi-calculator me-1" aria-hidden="true"></i> Simulasi Estimasi Snack Box
+                  </h3>
+                  <span class="badge-chika">Estimasi Awal</span>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-5">
+                    <label for="calcJumlahBox" class="form-label small fw-semibold mb-1">Jumlah Box</label>
+                    <input type="number" id="calcJumlahBox" class="form-control chika-input" min="1" max="500" value="20" inputmode="numeric">
+                  </div>
+                  <div class="col-sm-7">
+                    <label for="calcPaketBox" class="form-label small fw-semibold mb-1">Pilihan Paket</label>
+                    <select id="calcPaketBox" class="form-select chika-input">
+                      <option value="10000" data-nama="Paket Hemat (3 item)">Paket Hemat — Rp10.000/box</option>
+                      <option value="15000" data-nama="Paket Standar (4 item)" selected>Paket Standar — Rp15.000/box</option>
+                      <option value="20000" data-nama="Paket Spesial (5 item)">Paket Spesial — Rp20.000/box</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+                  <div>
+                    <small class="d-block text-muted">Perkiraan Total (belum termasuk ongkir)</small>
+                    <div id="calcTotalEstimasi" class="estimator-total" aria-live="polite">Rp300.000</div>
+                  </div>
+                  <a id="calcPesanLink" href="pesan.html?menu=Paket%20Snack%20Box%20Acara&amp;jumlah=20" class="btn-chika-primary">
+                    Pesan Paket <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+                <p id="calcInfoJadwal" class="small text-muted mb-0 mt-2"></p>
+              </div>
             </div>
           </div>
         </div>
@@ -394,10 +466,10 @@
       </div>
     </section>
 
-    <!-- 6. Testimoni Pelanggan -->
+    <!-- 6. Testimoni Pelanggan (Carousel + Form Tambah Ulasan) -->
     <section class="section-padding" aria-labelledby="judul-testimoni">
       <div class="container">
-        <div class="text-center">
+        <div class="text-center mb-4">
           <span class="section-tag">Kata Mereka</span>
           <h2 id="judul-testimoni" class="section-title">
             Apa Kata Pelanggan Kami?
@@ -408,85 +480,142 @@
           </p>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <article class="testimonial-card">
-              <div>
-                <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-text">
-                  "Pesan 80 box pastel dan risol ayam untuk seminar di
-                  Acara formal. Datangnya tepat waktu, masih hangat, dan panitia serta tamu
-                  yang hadir
-                  suka banget karena kulit risolnya renyah lembut dan isiannya padat
-                  gurih!"
-                </p>
+        <div class="testi-carousel-wrap">
+          <div id="testiViewport" class="testi-viewport" tabindex="0" aria-label="Slider testimoni pelanggan. Gunakan tombol panah kiri atau kanan untuk berpindah.">
+            <div id="testiTrack" class="testi-track">
+              <!-- Fallback statis bila JS nonaktif; akan digantikan oleh js/beranda.js -->
+              <div class="testi-slide">
+                <article class="testimonial-card h-100">
+                  <div>
+                    <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "Pesan 80 box pastel dan risol ayam untuk seminar di
+                      acara formal. Datangnya tepat waktu, masih hangat, dan panitia serta tamu
+                      yang hadir
+                      suka banget karena kulit risolnya renyah lembut dan isiannya padat
+                      gurih!"
+                    </p>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">D</div>
+                    <div class="author-info">
+                      <h3 class="h6 mb-0">Dimas Prasetyo</h3>
+                      <span>Penyelenggara Acara</span>
+                    </div>
+                  </div>
+                </article>
               </div>
-              <div class="testimonial-author">
-                <div class="author-avatar">D</div>
-                <div class="author-info">
-                  <h4>Dimas Prasetyo</h4>
-                  <span>Penyelenggara Acara</span>
-                </div>
+
+              <div class="testi-slide">
+                <article class="testimonial-card h-100">
+                  <div>
+                    <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "Risoles mayonya juara banget, lumer di mulut dan tepung
+                      rotinya garing sempurna. Donat mesesnya juga empuk banget,
+                      anak-anak di rumah selalu nagih setiap akhir pekan."
+                    </p>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                      <h3 class="h6 mb-0">Siti Rahmawati</h3>
+                      <span>Pelanggan Arisan Keluarga</span>
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
+
+              <div class="testi-slide">
+                <article class="testimonial-card h-100">
+                  <div>
+                    <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                      "Paling praktis kalau lagi nugas bareng teman-teman kosan.
+                      Tinggal order siomay ayam sama martabak mie, harganya murah
+                      meriah."
+                    </p>
+                  </div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div class="author-info">
+                      <h3 class="h6 mb-0">Rizky Aditya</h3>
+                      <span>Mahasiswa</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <article class="testimonial-card">
-              <div>
-                <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-text">
-                  "Risoles mayonya juara banget, lumer di mulut dan tepung
-                  rotinya garing sempurna. Donat mesesnya juga empuk banget,
-                  anak-anak di rumah selalu nagih setiap akhir pekan."
-                </p>
-              </div>
-              <div class="testimonial-author">
-                <div class="author-avatar">S</div>
-                <div class="author-info">
-                  <h4>Siti Rahmawati</h4>
-                  <span>Pelanggan Arisan Keluarga</span>
-                </div>
-              </div>
-            </article>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="testiPrev" class="testi-nav-btn" aria-label="Testimoni sebelumnya">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <div id="testiDots" class="testi-dots px-1"></div>
+              <button type="button" id="testiNext" class="testi-nav-btn" aria-label="Testimoni berikutnya">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="testiStatus" class="small text-muted mb-0" aria-live="polite"></p>
+            <button type="button" id="btnToggleFormTesti" class="btn-chika-outline" aria-expanded="false" aria-controls="formTestiWrap">
+              <i class="bi bi-pencil-square" aria-hidden="true"></i> Tulis Testimoni
+            </button>
           </div>
 
-          <div class="col-md-6 col-lg-4">
-            <article class="testimonial-card">
-              <div>
-                <div class="testimonial-stars" aria-label="Rating 5 dari 5 bintang">
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
-                  <i class="bi bi-star-fill"></i>
+          <!-- Form Tambah Ulasan (disimpan ke localStorage) -->
+          <div id="formTestiWrap" class="chika-card p-4 mt-4 d-none">
+            <h3 class="h5 mb-3">Bagikan Pengalaman Anda</h3>
+            <form id="formTestimoni" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-md-5">
+                  <label for="testiNama" class="form-label fw-semibold">Nama Anda *</label>
+                  <input type="text" id="testiNama" class="form-control chika-input" minlength="3" placeholder="Contoh: Rina Sari" required>
                 </div>
-                <p class="testimonial-text">
-                  "Paling praktis kalau lagi nugas bareng teman-teman kosan.
-                  Tinggal order siomay ayam sama martabak mie, harganya murah
-                  meriah."
-                </p>
-              </div>
-              <div class="testimonial-author">
-                <div class="author-avatar">R</div>
-                <div class="author-info">
-                  <h4>Rizky Aditya</h4>
-                  <span>Mahasiswa</span>
+                <div class="col-md-4">
+                  <label for="testiPeran" class="form-label fw-semibold">Status / Acara</label>
+                  <input type="text" id="testiPeran" class="form-control chika-input" placeholder="Contoh: Mahasiswa / Arisan">
+                </div>
+                <div class="col-md-3">
+                  <label for="testiRating" class="form-label fw-semibold">Rating</label>
+                  <select id="testiRating" class="form-select chika-input">
+                    <option value="5" selected>5 — Sangat Puas</option>
+                    <option value="4">4 — Puas</option>
+                    <option value="3">3 — Cukup</option>
+                    <option value="2">2 — Kurang</option>
+                    <option value="1">1 — Buruk</option>
+                  </select>
                 </div>
               </div>
-            </article>
+              <div class="mb-3">
+                <label for="testiIsi" class="form-label fw-semibold">Ulasan Anda *</label>
+                <textarea id="testiIsi" class="form-control chika-input" rows="3" minlength="10" placeholder="Ceritakan pengalaman menikmati camilan Cemal-Cemil-Chika..." required></textarea>
+              </div>
+              <p id="errTestimoni" class="small text-danger mb-2" role="alert"></p>
+              <p id="infoTestiSukses" class="small text-success mb-2 d-none" aria-live="polite"></p>
+              <button type="submit" class="btn-chika-primary">
+                <i class="bi bi-send" aria-hidden="true"></i> Kirim Testimoni
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -579,8 +708,8 @@
         <div class="col-lg-3 col-md-6">
           <h3>Dapur Kami</h3>
           <p class="mb-2">
-            <i class="bi bi-geo-alt me-2 text-warning"></i> Sekitar Area
-            Surabaya timur, Gunung Anyar
+            <i class="bi bi-geo-alt me-2 text-warning"></i> Gunung Anyar,
+            Surabaya Timur
           </p>
           <p class="mb-2">
             <i class="bi bi-whatsapp me-2 text-success"></i> Hubungi via
@@ -604,6 +733,12 @@
 
   <!-- Bootstrap 5.3 Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Utilitas Tema & Back to Top -->
+  <script src="js/theme.js"></script>
+  <!-- Interaktivitas Beranda -->
+  <script src="js/beranda.js"></script>
+  <!-- Asisten Tanya Jawab -->
+  <script src="js/bot.js"></script>
 </body>
 
 </html>
